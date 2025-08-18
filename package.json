@@ -1,6 +1,6 @@
 {
   "name": "@spicato-inc/leggiero",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "画像圧縮ツール",
   "bin": {
     "leggiero": "bin/main.js"
@@ -8,7 +8,7 @@
   "author": "spicato inc.",
   "license": "MIT",
   "publishConfig": {
-    "access": "restricted",
+    "access": "public",
     "registry": "https://npm.pkg.github.com/"
   },
   "dependencies": {

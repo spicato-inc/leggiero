@@ -35,6 +35,11 @@
       },
       "additionalProperties": false
     },
+    "onlyWebp": {
+      "type": "boolean",
+      "description": "変換後の画像をWebP形式のみにするかどうか",
+      "default": false
+    },
     "input": {
       "type": "string",
       "description": "ソース（監視対象）ディレクトリパス"

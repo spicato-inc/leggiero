@@ -159,7 +159,7 @@ function compressImage(
         if (webpProcessor) {
           webpProcessor
             .toFile(
-              path.join(outputFilePath, fileName.replace(/\.[^/.]+$/, ".webp"))
+              path.join(outputPath, fileName.replace(/\.[^/.]+$/, ".webp"))
             )
             .then((webpInfo) => {
               console.log(

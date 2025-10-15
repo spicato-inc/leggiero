@@ -23,7 +23,7 @@ export function isIgnoredFile(filename) {
   const basename = path.basename(filename);
   // ドットで始まるファイル (.DS_Store, .gitkeep など) や
   // サムネイルファイル (Thumbs.db) などをスキップ
-  return basename.startsWith('.') || basename === 'Thumbs.db';
+  return basename.startsWith(".") || basename === "Thumbs.db";
 }
 
 /**
@@ -32,7 +32,7 @@ export function isIgnoredFile(filename) {
  */
 export function ensureDirectoryExists(dirPath) {
   if (!dirPath) {
-    throw new Error('ディレクトリパスが指定されていません');
+    throw new Error("ディレクトリパスが指定されていません");
   }
 
   try {
@@ -51,13 +51,15 @@ export function ensureDirectoryExists(dirPath) {
  */
 export function readDirRecursive(folderPath, callback) {
   if (!folderPath) {
-    console.error('\u001b[1;31m 有効なフォルダパスが指定されていません');
+    console.error("\u001b[1;31m 有効なフォルダパスが指定されていません");
     if (callback) callback([]);
     return;
   }
 
   if (!fs.existsSync(folderPath)) {
-    console.error(`\u001b[1;31m 指定されたディレクトリが存在しません: ${folderPath}`);
+    console.error(
+      `\u001b[1;31m 指定されたディレクトリが存在しません: ${folderPath}`
+    );
     if (callback) callback([]);
     return;
   }
@@ -69,7 +71,9 @@ export function readDirRecursive(folderPath, callback) {
     execCounter++;
     fs.readdir(dirPath, (err, items) => {
       if (err) {
-        console.error(`\u001b[1;31m ディレクトリの読み込みエラー (${dirPath}): ${err.message}`);
+        console.error(
+          `\u001b[1;31m ディレクトリの読み込みエラー (${dirPath}): ${err.message}`
+        );
         execCounter--;
         if (execCounter === 0 && callback) callback(result);
         return;
@@ -88,7 +92,9 @@ export function readDirRecursive(folderPath, callback) {
             processDir(fullPath);
           }
         } catch (statErr) {
-          console.error(`\u001b[1;31m ファイル情報取得エラー (${fullPath}): ${statErr.message}`);
+          console.error(
+            `\u001b[1;31m ファイル情報取得エラー (${fullPath}): ${statErr.message}`
+          );
         }
       });
 
@@ -102,7 +108,9 @@ export function readDirRecursive(folderPath, callback) {
   try {
     processDir(folderPath);
   } catch (error) {
-    console.error(`\u001b[1;31m ディレクトリ走査中にエラーが発生しました: ${error.message}`);
+    console.error(
+      `\u001b[1;31m ディレクトリ走査中にエラーが発生しました: ${error.message}`
+    );
     if (callback) callback(result);
   }
 }

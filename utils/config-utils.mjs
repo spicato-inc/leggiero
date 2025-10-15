@@ -7,10 +7,11 @@ export const defaultConfig = {
     jpg: 70,
     png: 70,
     gif: 70,
-    webp: 70
+    webp: 70,
   },
+  onlyWebp: false,
   input: "src/img",
-  output: "dist/assets/img"
+  output: "dist/assets/img",
 };
 
 /**
@@ -23,11 +24,15 @@ function validateSchema(data, schema) {
   const errors = [];
 
   // オブジェクト型の検証
-  if (schema.type === 'object' && typeof data !== 'object') {
-    return [`型が一致しません: ${schema.type} が期待されましたが ${typeof data} が見つかりました`];
+  if (schema.type === "object" && typeof data !== "object") {
+    return [
+      `型が一致しません: ${
+        schema.type
+      } が期待されましたが ${typeof data} が見つかりました`,
+    ];
   }
 
-  if (schema.type === 'object' && data !== null) {
+  if (schema.type === "object" && data !== null) {
     // プロパティの検証
     for (const propName in schema.properties) {
       const propSchema = schema.properties[propName];
@@ -35,7 +40,7 @@ function validateSchema(data, schema) {
       // プロパティが存在する場合、再帰的に検証
       if (data.hasOwnProperty(propName)) {
         const propErrors = validateSchema(data[propName], propSchema);
-        errors.push(...propErrors.map(err => `${propName}: ${err}`));
+        errors.push(...propErrors.map((err) => `${propName}: ${err}`));
       }
     }
 
@@ -50,7 +55,10 @@ function validateSchema(data, schema) {
   }
 
   // 数値の範囲検証
-  if ((schema.type === 'integer' || schema.type === 'number') && typeof data === 'number') {
+  if (
+    (schema.type === "integer" || schema.type === "number") &&
+    typeof data === "number"
+  ) {
     if (schema.minimum !== undefined && data < schema.minimum) {
       errors.push(`値が最小値より小さいです: ${data} < ${schema.minimum}`);
     }
@@ -69,11 +77,16 @@ function validateSchema(data, schema) {
  */
 function loadSchema() {
   try {
-    const schemaPath = path.join(path.dirname(new URL(import.meta.url).pathname), '../schemas/leggierorc.schema.json');
-    const schemaContent = fs.readFileSync(schemaPath, 'utf8');
+    const schemaPath = path.join(
+      path.dirname(new URL(import.meta.url).pathname),
+      "../schemas/leggierorc.schema.json"
+    );
+    const schemaContent = fs.readFileSync(schemaPath, "utf8");
     return JSON.parse(schemaContent);
   } catch (error) {
-    console.log('\u001b[1;33m スキーマファイルの読み込みに失敗しました。スキーマ検証をスキップします。');
+    console.log(
+      "\u001b[1;33m スキーマファイルの読み込みに失敗しました。スキーマ検証をスキップします。"
+    );
     return null;
   }
 }
@@ -84,7 +97,7 @@ function loadSchema() {
  * @returns {Object} 設定オブジェクト
  */
 export function loadConfig(cliOptions = {}) {
-  const configPath = path.resolve('.leggierorc');
+  const configPath = path.resolve(".leggierorc");
   let config = { ...defaultConfig };
 
   // コマンドライン引数の処理
@@ -94,7 +107,7 @@ export function loadConfig(cliOptions = {}) {
   try {
     // 設定ファイルが存在する場合のみ処理
     if (fs.existsSync(configPath)) {
-      const configContent = fs.readFileSync(configPath, 'utf8');
+      const configContent = fs.readFileSync(configPath, "utf8");
       const userConfig = JSON.parse(configContent);
 
       // 後方互換性のための処理
@@ -107,9 +120,9 @@ export function loadConfig(cliOptions = {}) {
       if (schema) {
         const errors = validateSchema(userConfig, schema);
         if (errors.length > 0) {
-          console.log('\u001b[1;31m 設定ファイルの検証に失敗しました:');
-          errors.forEach(err => console.log(`\u001b[1;31m - ${err}`));
-          console.log('\u001b[1;33m デフォルト設定を使用します。');
+          console.log("\u001b[1;31m 設定ファイルの検証に失敗しました:");
+          errors.forEach((err) => console.log(`\u001b[1;31m - ${err}`));
+          console.log("\u001b[1;33m デフォルト設定を使用します。");
 
           // エラーがある場合はデフォルト設定を使用
           config = { ...defaultConfig };
@@ -123,8 +136,11 @@ export function loadConfig(cliOptions = {}) {
       }
     }
   } catch (error) {
-    console.log('\u001b[1;33m 設定ファイルの読み込みに失敗しました:', error.message);
-    console.log('\u001b[1;33m デフォルト設定を使用します。');
+    console.log(
+      "\u001b[1;33m 設定ファイルの読み込みに失敗しました:",
+      error.message
+    );
+    console.log("\u001b[1;33m デフォルト設定を使用します。");
   }
 
   // コマンドライン引数が優先
@@ -143,9 +159,9 @@ function mergeConfig(userConfig) {
   return {
     quality: {
       ...defaultConfig.quality,
-      ...(userConfig.quality || {})
+      ...(userConfig.quality || {}),
     },
     input: userConfig.input || defaultConfig.input,
-    output: userConfig.output || defaultConfig.output
+    output: userConfig.output || defaultConfig.output,
   };
 }

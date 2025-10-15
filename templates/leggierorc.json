@@ -5,6 +5,7 @@
     "gif": 70,
     "webp": 70
   },
+  "onlyWebp": false,
   "input": "src/img",
   "output": "dist/assets/img"
 }

@@ -1,6 +1,6 @@
 {
   "name": "@spicato-inc/leggiero",
-  "version": "1.0.11",
+  "version": "1.1.0",
   "description": "画像圧縮ツール",
   "bin": {
     "leggiero": "bin/main.js"

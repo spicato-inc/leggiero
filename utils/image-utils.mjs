@@ -82,8 +82,8 @@ async function compressImage(
       ? image.clone().webp({ quality: config.quality.webp })
       : null;
 
-    // onlyWebpモードの場合
-    if (config.onlyWebp) {
+    // webpのみ出力の場合
+    if (config.only === "webp") {
       if (webpProcessor) {
         try {
           const webpPath = path.join(
@@ -101,6 +101,35 @@ async function compressImage(
             `\u001b[1;31m WebP変換エラー (${fileName}): ${webpErr.message}`
           );
           // WebP変換に失敗してもエラーを投げずに続行
+        }
+      }
+      return;
+    }
+
+    const shouldGenerateAvif = !fileName.includes("no-avif");
+    const avifProcessor = shouldGenerateAvif
+      ? image.clone().avif({ quality: config.quality.avif })
+      : null;
+
+    // avifのみ出力の場合
+    if (config.only === "avif") {
+      if (avifProcessor) {
+        try {
+          const avifPath = path.join(
+            outputPath,
+            fileName.replace(/\.[^/.]+$/, ".avif")
+          );
+          const avifInfo = await avifProcessor.toFile(avifPath);
+          console.log(
+            `\u001b[1;32m ${fileName}をAVIF形式に変換しました。 ${
+              avifInfo.size / 1000
+            }KB`
+          );
+        } catch (avifErr) {
+          console.error(
+            `\u001b[1;31m AVIF変換エラー (${fileName}): ${avifErr.message}`
+          );
+          // AVIF変換に失敗してもエラーを投げずに続行
         }
       }
       return;
@@ -134,7 +163,7 @@ async function compressImage(
     );
 
     // WebPも生成する場合
-    if (webpProcessor) {
+    if (webpProcessor && config.webp) {
       const webpDir = path.join(outputPath, "webp");
       try {
         ensureDirectoryExists(webpDir);
@@ -153,6 +182,29 @@ async function compressImage(
           `\u001b[1;31m WebP変換エラー (${fileName}): ${webpErr.message}`
         );
         // WebP変換に失敗しても元画像は保存できているので成功とする
+      }
+    }
+
+    // AVIFも生成する場合
+    if (avifProcessor && config.avif) {
+      const avifDir = path.join(outputPath, "avif");
+      try {
+        ensureDirectoryExists(avifDir);
+        const avifPath = path.join(
+          avifDir,
+          fileName.replace(/\.[^/.]+$/, ".avif")
+        );
+        const avifInfo = await avifProcessor.toFile(avifPath);
+        console.log(
+          `\u001b[1;32m ${fileName}をAVIF形式に変換しました。 ${
+            avifInfo.size / 1000
+          }KB`
+        );
+      } catch (avifErr) {
+        console.error(
+          `\u001b[1;31m AVIF変換エラー (${fileName}): ${avifErr.message}`
+        );
+        // AVIF変換に失敗しても元画像は保存できているので成功とする
       }
     }
   } catch (error) {

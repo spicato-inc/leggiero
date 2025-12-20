@@ -54,9 +54,19 @@ if (!isSupportedImageFormat(fileName)) {
     // 該当ファイルがない場合はファイル削除
     if (fs.existsSync(`${outputDir}/${fileName}`)) {
       fs.unlinkSync(`${outputDir}/${fileName}`);
-      fs.unlinkSync(
-        `${outputDir}/webp/${fileName.replace(/\.[^/.]+$/, ".webp")}`
-      );
+
+      if (config.webp || config.only === "webp") {
+        fs.unlinkSync(
+          `${outputDir}/webp/${fileName.replace(/\.[^/.]+$/, ".webp")}`
+        );
+      }
+
+      if (config.avif || config.only === "avif") {
+        fs.unlinkSync(
+          `${outputDir}/avif/${fileName.replace(/\.[^/.]+$/, ".avif")}`
+        );
+      }
+
       console.log(`\u001b[1;33m ${fileName}を${outputDir}から削除しました。`);
     }
     return;

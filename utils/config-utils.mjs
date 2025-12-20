@@ -8,8 +8,11 @@ export const defaultConfig = {
     png: 70,
     gif: 70,
     webp: 70,
+    avif: 70,
   },
-  onlyWebp: false,
+  only: false,
+  webp: true,
+  avif: false,
   input: "src/img",
   output: "dist/assets/img",
 };
@@ -161,10 +164,9 @@ function mergeConfig(userConfig) {
       ...defaultConfig.quality,
       ...(userConfig.quality || {}),
     },
-    onlyWebp:
-      userConfig.onlyWebp !== undefined
-        ? userConfig.onlyWebp
-        : defaultConfig.onlyWebp,
+    only: userConfig.only !== undefined ? userConfig.only : defaultConfig.only,
+    webp: userConfig.webp !== undefined ? userConfig.webp : defaultConfig.webp,
+    avif: userConfig.avif !== undefined ? userConfig.avif : defaultConfig.avif,
     input: userConfig.input || defaultConfig.input,
     output: userConfig.output || defaultConfig.output,
   };

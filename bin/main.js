@@ -107,7 +107,10 @@ if (command === "all") {
 注: ディレクトリは .leggierorc ファイルで事前に設定することも可能です。
 設定ファイル例:
 {
-  "quality": { "jpg": 70, "png": 70, "gif": 70, "webp": 70 },
+  "quality": { "jpg": 70, "png": 70, "gif": 70, "webp": 70, "avif": 70 },
+  "only": false,
+  "webp": true,
+  "avif": false,
   "input": "src/img",
   "output": "dist/assets/img"
 }

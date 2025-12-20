@@ -31,13 +31,27 @@
           "description": "WebP圧縮品質 (0-100)",
           "minimum": 0,
           "maximum": 100
+        },
+        "avif": {
+          "type": "integer",
+          "description": "AVIF圧縮品質 (0-100)",
+          "minimum": 0,
+          "maximum": 100
         }
       },
       "additionalProperties": false
     },
-    "onlyWebp": {
-      "type": "boolean",
-      "description": "変換後の画像をWebP形式のみにするかどうか",
+    "only": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string",
+          "enum": ["webp", "avif"]
+        }
+      ],
+      "description": "変換後の画像を指定フォーマットのみにするかどうか",
       "default": false
     },
     "input": {

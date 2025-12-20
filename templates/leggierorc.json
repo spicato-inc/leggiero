@@ -3,9 +3,12 @@
     "jpg": 70,
     "png": 70,
     "gif": 70,
-    "webp": 70
+    "webp": 70,
+    "avif": 70
   },
-  "onlyWebp": false,
+  "only": false,
+  "webp": true,
+  "avif": false,
   "input": "src/img",
   "output": "dist/assets/img"
 }

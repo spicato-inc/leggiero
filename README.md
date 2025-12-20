@@ -71,8 +71,12 @@ leggiero watch src/assets/images dist/img
     "jpg": 70,
     "png": 70,
     "gif": 70,
-    "webp": 70
+    "webp": 70,
+	"avif": 70
   },
+  "only": false,
+  "webp": true,
+  "avif": false,
   "input": "src/img",
   "output": "dist/assets/img"
 }
@@ -81,6 +85,9 @@ leggiero watch src/assets/images dist/img
 設定ファイルの詳細:
 
 - `quality`: 各フォーマットの圧縮品質 (0-100)
+- `only`: 変換後の画像を指定フォーマットのみにするかどうか (boolean | 'webp' | 'avif')
+- `webp`: 変換後にWebP形式の画像も生成するかどうか (boolean)
+- `avif`: 変換後にAVIF形式の画像も生成するかどうか (boolean)
 - `input`: 入力ディレクトリパス
 - `output`: 出力ディレクトリパス
 

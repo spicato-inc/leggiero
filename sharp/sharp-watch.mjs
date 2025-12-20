@@ -49,7 +49,7 @@ if (!isSupportedImageFormat(fileName)) {
     ensureDirectoryExists(outputDir);
 
     // 画像処理
-    await processImage(changedFile, outputDir, config, true);
+    await processImage(changedFile, outputDir, config);
   } catch (error) {
     // 該当ファイルがない場合はファイル削除
     if (fs.existsSync(`${outputDir}/${fileName}`)) {

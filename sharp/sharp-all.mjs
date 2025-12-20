@@ -47,7 +47,7 @@ readDirRecursive(sourceDir, (files) => {
       const outputDir = path.join(destRoot, relativeDir);
 
       // 画像処理
-      return processImage(filePath, outputDir, config, true).catch((err) =>
+      return processImage(filePath, outputDir, config).catch((err) =>
         console.error("\u001b[1;31m 処理エラー:", err)
       );
     })

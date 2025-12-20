@@ -75,9 +75,8 @@ if (command === "all") {
 
   // onchangeコマンドを生成
   const watchPattern = path.join(inputDirectory, "**/*.{jpg,jpeg,png,gif,svg}");
-  const args = [`"${watchPattern}"`, "--", "node", watchScript, "{{changed}}"];
-
-  const onchangeProcess = spawn("onchange", args, {
+  const commandString = `onchange "${watchPattern}" -- node "${watchScript}" "{{changed}}" "${inputDirectory}" "${outputDirectory}"`;
+  const onchangeProcess = spawn(commandString, {
     stdio: "inherit",
     shell: true,
   });

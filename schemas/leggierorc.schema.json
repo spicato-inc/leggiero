@@ -4,6 +4,11 @@
   "description": "画像圧縮設定用スキーマ",
   "type": "object",
   "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "スキーマのバージョン情報",
+      "default": "./node_modules/@spicato-inc/leggiero/schemas/leggierorc.schema.json"
+    },
     "quality": {
       "type": "object",
       "description": "各フォーマットの圧縮品質設定",

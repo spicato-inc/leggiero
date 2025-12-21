@@ -54,6 +54,16 @@
       "description": "変換後の画像を指定フォーマットのみにするかどうか",
       "default": false
     },
+    "webp": {
+      "type": "boolean",
+      "description": "WebP形式での出力を有効にするかどうか",
+      "default": true
+    },
+    "avif": {
+      "type": "boolean",
+      "description": "AVIF形式での出力を有効にするかどうか",
+      "default": false
+    },
     "input": {
       "type": "string",
       "description": "ソース（監視対象）ディレクトリパス"

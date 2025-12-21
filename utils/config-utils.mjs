@@ -3,18 +3,20 @@ import path from "path";
 
 // デフォルト設定
 export const defaultConfig = {
+  $schema:
+    "./node_modules/@spicato-inc/leggiero/schemas/leggierorc.schema.json",
   quality: {
-    jpg: 70,
-    png: 70,
-    gif: 70,
-    webp: 70,
-    avif: 70,
+    jpg: 80,
+    png: 80,
+    gif: 80,
+    webp: 80,
+    avif: 60,
   },
   only: false,
   webp: true,
   avif: false,
-  input: "src/img",
-  output: "dist/assets/img",
+  input: "src/images",
+  output: "dist/assets/images",
 };
 
 /**

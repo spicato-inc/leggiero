@@ -72,25 +72,27 @@ async function compressImage(
   config
 ) {
   try {
-    const image = sharp(inputFile);
+    // 共通のsharpオプション
+    const sharpOptions = {
+      animated: true, // GIF, APNGアニメーション対応
+    };
 
     // WebP生成が必要かどうか（ファイル名に no-webp が含まれていない場合）
     const shouldGenerateWebp = !fileName.includes("no-webp");
-
-    // WebP用のプロセッサ（必要に応じて使用）
-    const webpProcessor = shouldGenerateWebp
-      ? image.clone().webp({ quality: config.quality.webp })
-      : null;
+    const shouldGenerateAvif = !fileName.includes("no-avif");
 
     // webpのみ出力の場合
     if (config.only === "webp") {
-      if (webpProcessor) {
+      if (shouldGenerateWebp) {
         try {
           const webpPath = path.join(
             outputPath,
             fileName.replace(/\.[^/.]+$/, ".webp")
           );
-          const webpInfo = await webpProcessor.toFile(webpPath);
+          // 都度ファイルを読み込む
+          const webpInfo = await sharp(inputFile, sharpOptions)
+            .webp({ quality: config.quality.webp })
+            .toFile(webpPath);
           console.log(
             `\u001b[1;32m ${fileName}をWebP形式に変換しました。 ${
               webpInfo.size / 1000
@@ -103,23 +105,22 @@ async function compressImage(
           // WebP変換に失敗してもエラーを投げずに続行
         }
       }
+
       return;
     }
 
-    const shouldGenerateAvif = !fileName.includes("no-avif");
-    const avifProcessor = shouldGenerateAvif
-      ? image.clone().avif({ quality: config.quality.avif })
-      : null;
-
     // avifのみ出力の場合
     if (config.only === "avif") {
-      if (avifProcessor) {
+      if (shouldGenerateAvif) {
         try {
           const avifPath = path.join(
             outputPath,
             fileName.replace(/\.[^/.]+$/, ".avif")
           );
-          const avifInfo = await avifProcessor.toFile(avifPath);
+          // 都度ファイルを読み込む
+          const avifInfo = await sharp(inputFile, sharpOptions)
+            .avif({ quality: config.quality.avif })
+            .toFile(avifPath);
           console.log(
             `\u001b[1;32m ${fileName}をAVIF形式に変換しました。 ${
               avifInfo.size / 1000
@@ -132,11 +133,12 @@ async function compressImage(
           // AVIF変換に失敗してもエラーを投げずに続行
         }
       }
+
       return;
     }
 
-    // 通常の圧縮処理
-    let imageProcessor = image.clone();
+    // c
+    let imageProcessor = sharp(inputFile, sharpOptions);
     switch (fileFormat) {
       case "jpg":
       case "jpeg":
@@ -163,7 +165,7 @@ async function compressImage(
     );
 
     // WebPも生成する場合
-    if (webpProcessor && config.webp) {
+    if (shouldGenerateWebp && config.webp) {
       const webpDir = path.join(outputPath, "webp");
       try {
         ensureDirectoryExists(webpDir);
@@ -171,7 +173,11 @@ async function compressImage(
           webpDir,
           fileName.replace(/\.[^/.]+$/, ".webp")
         );
-        const webpInfo = await webpProcessor.toFile(webpPath);
+
+        // 都度ファイルを読み込む
+        const webpInfo = await sharp(inputFile, sharpOptions)
+          .webp({ quality: config.quality.webp })
+          .toFile(webpPath);
         console.log(
           `\u001b[1;32m ${fileName}をWebP形式に変換しました。 ${
             webpInfo.size / 1000
@@ -186,7 +192,7 @@ async function compressImage(
     }
 
     // AVIFも生成する場合
-    if (avifProcessor && config.avif) {
+    if (shouldGenerateAvif && config.avif) {
       const avifDir = path.join(outputPath, "avif");
       try {
         ensureDirectoryExists(avifDir);
@@ -194,7 +200,11 @@ async function compressImage(
           avifDir,
           fileName.replace(/\.[^/.]+$/, ".avif")
         );
-        const avifInfo = await avifProcessor.toFile(avifPath);
+
+        // 都度ファイルを読み込む
+        const avifInfo = await sharp(inputFile, sharpOptions)
+          .avif({ quality: config.quality.avif })
+          .toFile(avifPath);
         console.log(
           `\u001b[1;32m ${fileName}をAVIF形式に変換しました。 ${
             avifInfo.size / 1000

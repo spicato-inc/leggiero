@@ -1,6 +1,6 @@
 {
   "name": "@spicato-inc/leggiero",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "画像圧縮ツール",
   "bin": {
     "leggiero": "bin/main.js"
@@ -12,7 +12,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "dependencies": {
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.3",
     "onchange": "^7.1.0"
   },
   "scripts": {
